@@ -81,7 +81,7 @@ export function ButtonLink({
 }: ButtonProps) {
   const external = /^https?:|^mailto:/.test(href);
   const classes = cn(
-    "group inline-flex items-center justify-center gap-2 rounded-full font-bold transition-colors duration-200",
+    "group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-bold transition-colors duration-200",
     size === "lg" ? "h-[52px] px-7 text-[15px]" : "h-11 px-5 text-[14px]",
     buttonStyles[variant],
     className,

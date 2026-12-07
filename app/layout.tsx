@@ -1,12 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Mona_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/content/landing";
 import "./globals.css";
+import "./discovery.css";
+import "./schedule.css";
+import "./tickets.css";
+import "./navigation.css";
+import "./matchups.css";
+import "./hero.css";
 
-const mona = Mona_Sans({
-  subsets: ["latin"],
-  axes: ["wdth"],
+const mona = localFont({
+  src: "./mona.woff2",
+  weight: "200 900",
   variable: "--font-mona",
   display: "swap",
 });
@@ -18,10 +24,10 @@ export const metadata: Metadata = {
   title: site.title,
   description: site.description,
   applicationName: site.name,
-  alternates: { canonical: "/" },
+
   openGraph: {
     type: "website",
-    url: "/",
+
     siteName: site.name,
     title: site.title,
     description: site.description,
@@ -41,7 +47,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-GB" className={mona.variable}>
-      <body>{children}</body>
+      <body id="top">{children}</body>
     </html>
   );
 }

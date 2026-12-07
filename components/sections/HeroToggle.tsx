@@ -12,7 +12,6 @@ const OPTIONS: { id: HeroVariant; label: string }[] = [
 export function HeroToggle({ value, onChange }: { value: HeroVariant; onChange: (v: HeroVariant) => void }) {
   return (
     <div className="inline-flex items-center gap-2.5">
-      <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/60">Hero</span>
       <div
         role="radiogroup"
         aria-label="Hero layout"

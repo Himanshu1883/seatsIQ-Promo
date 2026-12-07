@@ -1,0 +1,168 @@
+.matchBadges {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.matchBadges img {
+  width: var(--crest, 42px);
+  height: var(--crest, 42px);
+  padding: 5px;
+  background: #fff;
+  border-radius: 50%;
+  object-fit: contain;
+  box-shadow: 0 1px 5px #07182526;
+}
+.matchBadges b {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.poster:has(.matchBadges) {
+  width: 100%;
+  max-width: 100%;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 224px;
+  padding: 16px;
+  gap: 20px;
+}
+.poster:has(.matchBadges):after {
+  background: linear-gradient(
+    180deg,
+    #02111d50,
+    #04121c16 25%,
+    #06121cbb 60%,
+    #040b11f5
+  );
+}
+.poster:has(.matchBadges) > span:first-of-type {
+  left: 14px;
+  top: 18px;
+  max-width: calc(100% - 140px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.poster > .matchBadges {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  --crest: clamp(32px, 15cqw, 46px);
+  color: white;
+  text-shadow: 0 1px 4px #000;
+  gap: 5px;
+}
+.poster:has(.matchBadges) > div {
+  position: relative;
+  inset: auto;
+}
+.poster:has(.matchBadges) strong {
+  font-size: clamp(17px, 8cqw, 23px);
+}
+.poster:has(.matchBadges) small {
+  font-size: 13px;
+}
+.tile > div:has(.matchBadges) {
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+}
+.tile > div:has(.matchBadges):after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #00172866;
+}
+.tile .matchBadges {
+  position: relative;
+  z-index: 1;
+  color: white;
+  text-shadow: 0 1px 4px #000;
+  --crest: clamp(32px, 20cqw, 60px);
+  gap: clamp(5px, 3cqw, 12px);
+}
+.tile .matchBadges b {
+  font-size: clamp(12px, 6cqw, 18px);
+}
+.duo:has(.matchBadges) {
+  width: auto;
+}
+.duo .matchBadges {
+  color: #5c6470;
+}
+@container (max-width:220px) {
+  .poster:has(.matchBadges) > span:first-of-type {
+    max-width: calc(100% - 119px);
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 1000px) {
+  .duo .matchBadges {
+    --crest: 34px;
+    gap: 4px;
+  }
+}
+@media (max-width: 720px) {
+  .fixture:has(.matchBadges) {
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    gap: 10px 7px;
+  }
+  .fixture:has(.matchBadges) time {
+    width: 50px;
+    justify-self: center;
+  }
+  .duo .matchBadges {
+    --crest: 30px;
+    gap: 2px;
+  }
+  .duo .matchBadges img {
+    padding: 3px;
+  }
+  .duo .matchBadges b {
+    font-size: 10px;
+  }
+  .fixture:has(.matchBadges) .price {
+    white-space: normal;
+  }
+  .fixture:has(.matchBadges) .price b {
+    display: block;
+  }
+}
+@media (max-width: 370px) {
+  .fixture:has(.matchBadges) {
+    padding: 10px;
+  }
+  .fixture:has(.matchBadges) .action {
+    padding: 9px;
+    font-size: 11px;
+  }
+  .fixture:has(.matchBadges) .action svg {
+    display: none;
+  }
+}
+
+.matchBadges img[src*="/rugby-"] {
+  background: #132947;
+  border: 1px solid #ffffffa8;
+}
+.matchBadges img[src$="rugby-england.svg"] {
+  background: #a21e32;
+}
+.matchBadges img[src$="rugby-wales.svg"] {
+  background: #c91731;
+}
+.matchBadges img[src$="rugby-ireland.svg"] {
+  background: #00734b;
+}
+.matchBadges img[src$="rugby-italy.svg"] {
+  background: #1264bc;
+}
+.matchBadges img[src$="rugby-france.svg"] {
+  background: #1e4294;
+}

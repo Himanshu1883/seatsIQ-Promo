@@ -26,7 +26,7 @@ export function Hero({ switcher }: { switcher?: ReactNode }) {
   return (
     <section
       aria-label="Introduction"
-      className="relative isolate flex h-svh min-h-[620px] flex-col overflow-hidden bg-ink text-white"
+      className="relative isolate flex h-[min(92svh,920px)] min-h-[640px] flex-col overflow-hidden rounded-b-[40px] bg-ink text-white sm:rounded-b-[56px] lg:rounded-b-[72px]"
     >
       <AnimatePresence initial={false}>
         <motion.div
@@ -37,13 +37,21 @@ export function Hero({ switcher }: { switcher?: ReactNode }) {
           exit={{ opacity: 0 }}
           transition={{ opacity: { duration: 1.2 }, scale: { duration: INTERVAL / 1000 + 1.2, ease: "linear" } }}
         >
-          <Image src={slide.image} alt={slide.alt} fill priority={index === 0} sizes="100vw" quality={85} className="object-cover" />
+          <Image
+            src={slide.image}
+            alt={slide.alt}
+            fill
+            priority={index === 0}
+            sizes="100vw"
+            quality={85}
+            className="object-cover object-[center_28%]"
+          />
         </motion.div>
       </AnimatePresence>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/10 to-black/70" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0e3040]/70 via-black/15 to-black/72" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_45%_at_50%_48%,rgba(0,0,0,0.38),transparent_70%)]" />
 
-      <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col items-center justify-center px-6 pb-4 pt-[88px] text-center lg:px-12">
+      <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col items-center justify-center px-6 pb-3 pt-[92px] text-center lg:px-12">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -141,8 +149,8 @@ export function Hero({ switcher }: { switcher?: ReactNode }) {
         </motion.div>
       </div>
 
-      <div className="mx-auto w-full max-w-[1400px] px-6 pb-5 lg:px-12 lg:pb-6">
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-white/20 pt-4">
+      <div className="mx-auto w-full max-w-[1400px] px-6 pb-7 lg:px-12 lg:pb-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-white/15 pt-5">
           {switcher ? <div className="order-last shrink-0 pb-1 sm:order-first">{switcher}</div> : null}
           <ul className="grid min-w-[280px] flex-1 grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4 lg:max-w-[820px]">
             {hero.stats.map((s) => (
@@ -153,7 +161,7 @@ export function Hero({ switcher }: { switcher?: ReactNode }) {
                     {s.suffix}
                   </span>
                 </span>
-                <span className="mt-1.5 block text-[12px] font-medium text-white/70 sm:text-[13px]">{s.label}</span>
+                <span className="mt-1.5 block whitespace-nowrap text-[12px] font-medium text-white/70 sm:text-[13px]">{s.label}</span>
               </li>
             ))}
           </ul>

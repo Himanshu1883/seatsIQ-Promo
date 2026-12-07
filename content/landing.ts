@@ -9,26 +9,27 @@ export const links = {
 
 export const site = {
   name: "SeatsIQ",
-  title: "SeatsIQ — Ticket-Market Intelligence for Brokers",
+  title: "SeatsIQ | Football, Concerts and Sports Tickets",
   description:
-    "SeatsIQ tracks live resale inventory across 13 ticket marketplaces and maps it to the venue, so brokers see price, supply and opportunity before they buy, list or price.",
+    "Browse football fixtures, concert dates and sports events by team, artist, venue or city with SeatsIQ.",
   tagline:
     "Ticket-market intelligence for professional brokers. Part of the SeatsBrokers ecosystem.",
   offices: ["London", "New York", "Dubai", "India"],
 };
 
 export const mainNav = [
-  { label: "Platform", href: "#platform" },
-  { label: "Coverage", href: "#coverage" },
-  { label: "How it works", href: "#how-it-works" },
-  { label: "For brokers", href: "#for-brokers" },
-  { label: "Ecosystem", href: "#ecosystem" },
+  { label: "Market", href: "/#market" },
+  { label: "Explore", href: "/explore" },
+  { label: "Platform", href: "/#platform" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "For brokers", href: "/#for-brokers" },
+  { label: "Ecosystem", href: "/#ecosystem" },
 ];
 
 export const heroSlides = [
+  { image: "/images/hero/football.jpg", alt: "Full stadium stands under evening floodlights" },
   { image: "/images/hero/stadium-wide.jpg", alt: "Floodlit football stadium at dusk with a full crowd" },
   { image: "/images/hero/crowd-tiers.jpg", alt: "Packed tiers of stadium seating seen from the upper stand" },
-  { image: "/images/hero/football.jpg", alt: "Full stadium stands under evening floodlights" },
 ];
 
 export const heroCompact = {
@@ -373,3 +374,4 @@ export const footer = {
     { label: "Cookies", href: "#" },
   ],
 };
+

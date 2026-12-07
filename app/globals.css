@@ -68,7 +68,7 @@
   }
 
   body {
-    background: var(--color-cream);
+    background: #ffffff;
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-feature-settings: "tnum" 0;

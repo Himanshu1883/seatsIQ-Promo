@@ -1,0 +1,463 @@
+.mast .mainNav {
+  position: relative;
+  gap: clamp(0px, 0.42vw, 8px);
+  margin-left: clamp(0px, 1vw, 20px);
+  align-items: center;
+  height: 100%;
+}
+.navEntry {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.navTrigger {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  padding: 11px clamp(6px, 0.78vw, 14px);
+  border-radius: 11px;
+  transition: background 0.14s;
+}
+.navTrigger svg {
+  opacity: 0.72;
+  transition: transform 0.16s;
+}
+.navTrigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.navTrigger:hover,
+.navTrigger[aria-expanded="true"] {
+  background: #ffffff20;
+}
+.solid .navTrigger:hover,
+.solid .navTrigger[aria-expanded="true"] {
+  background: #fff3cc;
+}
+.mega {
+  position: absolute;
+  top: calc(100% - 3px);
+  left: 0;
+  width: 660px;
+  max-width: 76vw;
+  border: 1px solid #e5e7e9;
+  background: white;
+  color: #171d21;
+  box-shadow:
+    0 20px 55px #041b2f26,
+    0 3px 10px #0000000b;
+  border-radius: 20px;
+  animation: openNav 0.15s ease-out;
+  overflow: hidden;
+}
+.mega.alignEnd {
+  left: auto;
+  right: 0;
+}
+@keyframes openNav {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.megaBody {
+  display: grid;
+  grid-template-columns: 44% 56%;
+}
+.megaCol {
+  padding: 18px 10px 10px;
+  min-width: 0;
+}
+.megaCol + .megaCol {
+  border-left: 1px solid #eee;
+  background: #fafbfb;
+}
+.megaCol h3 {
+  margin: 0 12px 10px;
+  letter-spacing: 0.075em;
+  font-size: 11px;
+  font-weight: 750;
+  color: #616970;
+  text-transform: uppercase;
+}
+.megaList {
+  max-height: min(354px, 53dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c8ced0 transparent;
+}
+.groupRow,
+.megaList a,
+.megaAll {
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+}
+.megaList a,
+.megaAll {
+  font-weight: 570;
+  font-size: 14px;
+  line-height: 1.32;
+  gap: 11px;
+  min-height: 42px;
+  padding: 9px 12px;
+}
+.megaList img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.megaList small {
+  margin: 0 0 0 auto;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.groupLink {
+  flex: 1;
+}
+.groupRow button {
+  align-self: stretch;
+  padding: 0 10px;
+  color: #697479;
+}
+.groupRow.current {
+  background: #fff1c1;
+}
+.groupRow.current button {
+  color: #29200c;
+}
+.mast .mega a:hover {
+  text-decoration: none;
+}
+.megaCol + .megaCol a:hover,
+.megaCol + .megaCol a:focus-visible {
+  background: #eceff0;
+}
+.mega a:focus-visible,
+.mega button:focus-visible {
+  outline-offset: -3px;
+}
+.megaAll {
+  border-radius: 0;
+  border-top: 1px solid #e9e9e9;
+  padding: 16px 22px;
+  font-weight: 700;
+  justify-content: space-between;
+}
+.megaAll:hover {
+  background: #fffaeb;
+}
+.why {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #f6f7f6;
+}
+.whyPhoto {
+  padding: clamp(28px, 4vw, 62px);
+  background:
+    linear-gradient(125deg, #061f2cfa, #081b23ca 53%, #081b2366),
+    url(/images/optimized/stadium-6-640.webp) center/cover;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.whyPhoto h2 {
+  margin: 14px 0 18px;
+  font-size: clamp(34px, 3.5vw, 56px);
+}
+.whyIntro {
+  line-height: 1.65;
+  max-width: 43ch;
+  margin-bottom: 30px;
+  color: #f5f7f8;
+}
+.whyPhoto a {
+  margin-top: auto;
+}
+.reasons {
+  padding: clamp(22px, 3.4vw, 52px);
+}
+.reasons > div {
+  display: flex;
+  gap: 20px;
+}
+.reasons > div + div {
+  border-top: 1px solid #dedfdf;
+  margin-top: 22px;
+  padding-top: 22px;
+}
+.reasons svg {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  color: #0e3040;
+}
+.reasons h3,
+.planning h3 {
+  font-size: 20px;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.reasons p,
+.planning p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555f67;
+  margin-top: 7px;
+}
+.planning,
+.picksGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+.planning a {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.2vw, 36px);
+  border: 1px solid #e2e5e6;
+  border-radius: 22px;
+  transition: background 0.2s;
+}
+.planning a:hover {
+  background: #fffaeb;
+}
+.planning small {
+  display: grid;
+  place-items: center;
+  background: #ffefb6;
+  color: #14222a;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  margin: 0 0 26px;
+  font-weight: 730;
+}
+.planning p {
+  margin-bottom: 24px;
+}
+.planning strong,
+.nextDates > a,
+.footTop > a,
+.footBase a {
+  margin-top: auto;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+.nextDates [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.nextDates button {
+  border-radius: 30px;
+  padding: 9px 16px;
+  background: #f3f4f4;
+  font-weight: 650;
+  font-size: 14px;
+}
+.nextDates button:hover {
+  background: #fff2c2;
+}
+.nextDates button[aria-pressed="true"] {
+  background: #0e3040;
+  color: white;
+}
+.picksGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.nextDates > a {
+  margin-top: 19px;
+}
+.siteFoot {
+  background: #0c141a;
+  color: white;
+  margin-top: 80px;
+}
+.footTop,
+.footBase {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 34px 0;
+}
+.footTop > a,
+.footBase a {
+  margin: 0;
+  white-space: nowrap;
+}
+.footTop p,
+.footBase p {
+  margin-right: auto;
+  color: #b6c1c8;
+  font-size: 14px;
+}
+.footTop > a:last-child {
+  color: #f5bf20;
+}
+.footGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 30px 20px;
+  padding: 44px 0;
+  border-block: 1px solid #ffffff24;
+}
+.footGrid h3 {
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.footGrid a {
+  display: block;
+  font-size: 14px;
+  color: #c4ced3;
+  padding: 5px 0;
+}
+.siteFoot a:hover {
+  color: #ffd25b;
+}
+.footBase,
+.footBase p,
+.footBase a {
+  font-size: 13px;
+  color: #b6c1c8;
+}
+@media (max-width: 1100px) {
+  .footGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 1023px) {
+  .mast .mainNav.expanded {
+    position: absolute;
+    height: auto;
+    max-height: calc(100dvh - 74px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    display: block;
+    margin: 0;
+    padding: 10px 4% 22px;
+  }
+  .navEntry {
+    display: block;
+    height: auto;
+    border-bottom: 1px solid #ededed;
+  }
+  .navTrigger {
+    font-size: 16px;
+    width: 100%;
+    justify-content: space-between;
+    padding: 14px 6px;
+  }
+  .navTrigger[aria-expanded="true"] {
+    background: #fff3cc;
+  }
+  .mega {
+    position: static;
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+  }
+  .megaBody {
+    grid-template-columns: 1fr 1fr;
+  }
+  .megaCol {
+    padding: 12px 3px;
+  }
+  .megaCol h3 {
+    font-size: 10px;
+    margin: 0 6px 8px;
+  }
+  .megaList {
+    max-height: 37dvh;
+  }
+  .megaList a {
+    font-size: 13px;
+    padding: 9px 6px;
+    gap: 5px;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+  .megaList img {
+    width: 19px;
+    height: 19px;
+  }
+  .groupRow button {
+    padding: 0 7px;
+    min-width: 32px;
+  }
+  .megaAll {
+    padding: 13px 6px;
+  }
+  .why {
+    grid-template-columns: 1fr;
+  }
+  .whyPhoto {
+    min-height: 260px;
+  }
+  .picksGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .planning {
+    grid-template-columns: 1fr;
+  }
+  .footGrid {
+    grid-template-columns: 1fr 1fr;
+    padding: 32px 0;
+  }
+  .footTop,
+  .footBase {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 26px 0;
+  }
+  .footTop p,
+  .footBase p {
+    order: 3;
+    width: 100%;
+  }
+  .footTop a:last-child,
+  .footBase a {
+    margin-left: auto;
+  }
+  .picksGrid {
+    display: flex;
+    overflow: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 12px;
+  }
+  .picksGrid .poster {
+    flex: 0 0 min(78%, 300px);
+    scroll-snap-align: start;
+  }
+  .nextDates button {
+    font-size: 13px;
+    padding: 8px 13px;
+  }
+  .megaCol + .megaCol a:has(small) {
+    display: block;
+  }
+  .megaCol + .megaCol small {
+    display: block;
+    margin: 4px 0 0;
+  }
+}

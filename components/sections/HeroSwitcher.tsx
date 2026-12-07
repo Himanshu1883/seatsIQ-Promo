@@ -21,5 +21,9 @@ export function HeroSwitcher() {
   };
 
   const switcher = <HeroToggle value={variant} onChange={change} />;
-  return variant === "compact" ? <HeroCompact switcher={switcher} /> : <Hero switcher={switcher} />;
+  return (
+    <div className="bg-cream">
+      {variant === "compact" ? <HeroCompact switcher={switcher} /> : <Hero switcher={switcher} />}
+    </div>
+  );
 }

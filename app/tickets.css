@@ -1,0 +1,106 @@
+.ticketDetails .reading {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 6vw;
+  align-items: start;
+}
+.ticketDetails h3 {
+  font-weight: 720;
+  font-size: clamp(20px, 2vw, 26px);
+  margin: 30px 0 10px;
+  letter-spacing: -0.035em;
+}
+.ticketDetails p {
+  color: #545a63;
+  line-height: 1.75;
+  margin: 12px 0;
+  max-width: 80ch;
+}
+.ticketDetails p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ticketDetails aside {
+  border-radius: 24px;
+  background: #0e3040;
+  padding: 26px;
+  color: white;
+}
+.ticketDetails aside strong {
+  font-size: 32px;
+  letter-spacing: -0.04em;
+}
+.ticketDetails aside small,
+.ticketDetails aside p {
+  color: #d9e5ea;
+  margin: 0;
+}
+.ticketDetails aside a {
+  display: grid;
+  gap: 3px;
+  margin-top: 15px;
+  border-top: 1px solid #ffffff38;
+  padding-top: 14px;
+  font-size: 14px;
+}
+.ticketDetails aside b {
+  color: #f5b700;
+}
+.pricing {
+  overflow-x: auto;
+  border: 1px solid #e4e6e8;
+  border-radius: 18px;
+  margin: 20px 0 30px;
+}
+.pricing table {
+  width: 100%;
+  font-size: 15px;
+  text-align: right;
+  white-space: nowrap;
+}
+.pricing th,
+.pricing td {
+  padding: 16px 20px;
+}
+.pricing th:first-child {
+  text-align: left;
+}
+.pricing thead {
+  background: #f4f5f6;
+}
+.pricing tbody tr + tr {
+  border-top: 1px solid #e4e6e8;
+}
+.opponents {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.opponents a {
+  padding: 14px;
+  background: #f6f7f7;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.opponents a:hover {
+  background: #fff3ca;
+}
+.fixture .price small {
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .ticketDetails .reading {
+    grid-template-columns: 1fr;
+  }
+  .pricing th,
+  .pricing td {
+    padding: 12px 9px;
+    font-size: 13px;
+  }
+  .fixture .price small {
+    font-size: 10px;
+  }
+  .fixture .price {
+    white-space: normal;
+  }
+}

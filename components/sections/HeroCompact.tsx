@@ -20,7 +20,7 @@ export function HeroCompact({ switcher }: { switcher?: ReactNode }) {
   return (
     <section
       aria-label="Introduction"
-      className="relative isolate flex h-[56svh] min-h-[460px] flex-col overflow-hidden bg-ink text-white"
+      className="relative isolate flex h-[56svh] min-h-[460px] flex-col overflow-hidden rounded-b-[40px] bg-ink text-white sm:rounded-b-[56px] lg:rounded-b-[72px]"
     >
       <Image
         src={heroCompact.image}
