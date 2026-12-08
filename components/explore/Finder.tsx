@@ -75,7 +75,7 @@ export function Finder({
     <form
       ref={form}
       className={"catalogSearch " + (compact ? "marketSearch" : "finder")}
-      action="/search"
+      action="/explore"
       role="search"
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) open(null);
@@ -119,7 +119,7 @@ export function Finder({
         const params = new URLSearchParams();
         if (value) params.set("q", value);
         if (type) params.set("category", type);
-        navigate("/search" + (params.size ? "?" + params : ""));
+        navigate("/explore" + (params.size ? "?" + params : ""));
       }}
     >
       <Search size={compact ? 18 : 22} aria-hidden />

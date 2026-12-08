@@ -62,7 +62,7 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: 88px;
     -webkit-text-size-adjust: 100%;
   }
@@ -134,3 +134,4 @@
     transition-duration: 0.001ms !important;
   }
 }
+

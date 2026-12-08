@@ -1,5 +1,7 @@
+"use client";
+import { useCurrency } from "@/components/layout/Currency";
 import Link from "next/link";
-import { formatDate, formatMoney, teams } from "@/content/catalog";
+import { formatDate, teams } from "@/content/catalog";
 import { areas, multipliers, profiles } from "@/content/profiles";
 import type { Show } from "@/content/discovery";
 export function TicketDetails({
@@ -13,6 +15,7 @@ export function TicketDetails({
   slug: string;
   kind: string;
 }) {
+  const { formatMoney, convert, code } = useCurrency();
   const first = rows[0];
   if (!first) return null;
   const team = teams.find((t) => t.slug === slug);
@@ -20,12 +23,11 @@ export function TicketDetails({
   if (!profile) return null;
   const [intro, advice, question, answer] = profile;
   const names = areas(team?.competition ?? slug, first.artist);
-  const cheapest = [...new Set(rows.map((e) => e.currency))].map(
-    (currency) =>
-      rows
-        .filter((e) => e.currency === currency)
-        .sort((a, b) => a.price! - b.price!)[0],
-  );
+  const cheapest = [
+    [...rows].sort(
+      (a, b) => convert(a.price!, a.currency) - convert(b.price!, b.currency),
+    )[0],
+  ];
   const inventory = rows.reduce((sum, e) => sum + (e.available ?? 0), 0);
   const opponents = team
     ? [...new Set(rows.map((e) => (e.home === slug ? e.away : e.home)))]
@@ -91,8 +93,9 @@ export function TicketDetails({
                 {[1, 2, 4].map((q) => (
                   <td key={q}>
                     {formatMoney(
-                      Math.round(first.price! * multipliers[i]) * q,
+                      Math.round(first.price! * multipliers[i]),
                       first.currency,
+                      q,
                     )}
                   </td>
                 ))}
@@ -113,8 +116,8 @@ export function TicketDetails({
               <Link href={"/event/" + e.slug}>
                 {e.title} · {formatDate(e.date)}
               </Link>{" "}
-              starts at {formatMoney(e.price!, e.currency)} per person in{" "}
-              {e.currency}. Compare prices in the same currency.
+              starts at {formatMoney(e.price!, e.currency)} per person in {code}
+              .
             </p>
           ))}
         </details>

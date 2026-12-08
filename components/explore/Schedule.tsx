@@ -1,4 +1,6 @@
 "use client";
+import { useCurrency } from "@/components/layout/Currency";
+
 import { MatchBadges } from "./MatchBadges";
 import { photo } from "@/content/photo";
 import { useEffect, useRef, useState } from "react";
@@ -19,7 +21,6 @@ import {
 } from "lucide-react";
 import {
   teams,
-  formatMoney,
   formatShortDate,
   competitionBySlug,
   artistBySlug,
@@ -155,6 +156,7 @@ export function Listing({
   shows: Show[];
   title?: string;
 }) {
+  const { formatMoney, convert } = useCurrency();
   const [open, setOpen] = useState(""),
     [term, search] = useState(""),
     [filters, setFilters] = useState<Record<string, string[]>>({}),
@@ -202,15 +204,16 @@ export function Listing({
   const options = [
     "Soonest first",
     "Latest first",
-    ...(shows.some((e) => e.price) &&
-    new Set(shows.filter((e) => e.price).map((e) => e.currency)).size === 1
-      ? ["Lowest price"]
-      : []),
+    ...(shows.some((e) => e.price) ? ["Lowest price"] : []),
     "A to Z",
   ];
   if (sort === "Latest first") rows.reverse();
   if (sort === "Lowest price")
-    rows.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+    rows.sort(
+      (a, b) =>
+        convert(a.price ?? Infinity, a.currency) -
+        convert(b.price ?? Infinity, b.currency),
+    );
   if (sort === "A to Z") rows.sort((a, b) => a.title.localeCompare(b.title));
   const football = shows.length > 0 && shows.every((e) => e.home && e.away);
   return (

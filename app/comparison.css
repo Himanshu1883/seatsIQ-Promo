@@ -1,0 +1,156 @@
+.compareDemo {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 6%;
+  padding: clamp(24px, 4vw, 60px);
+  background: #0e3040;
+  color: white;
+  border-radius: 30px;
+}
+.compareIntro .kicker {
+  color: #ffcf43;
+}
+.compareIntro h2 {
+  font-size: clamp(32px, 3.3vw, 50px);
+  margin: 20px 0;
+}
+.compareIntro p:not(.kicker) {
+  color: #d9e4ea;
+  line-height: 1.65;
+  margin-bottom: 18px;
+  max-width: 48ch;
+}
+.compareDemo a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.compareDemo a:hover {
+  text-decoration: underline;
+}
+.compareIntro a {
+  color: #ffd152;
+  margin-top: 10px;
+}
+.demoBox {
+  background: white;
+  border-radius: 22px;
+  padding: clamp(18px, 2vw, 32px);
+  color: #11191f;
+  min-width: 0;
+}
+.demoTabs,
+.demoQty,
+.demoEnd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.demoTabs {
+  flex-wrap: wrap;
+}
+.demoTabs button {
+  padding: 8px 13px;
+  border-radius: 24px;
+  background: #f3f4f4;
+  font-size: 13px;
+  font-weight: 650;
+}
+.demoTabs button[aria-pressed="true"] {
+  background: var(--color-iq);
+}
+.demoBox h3 {
+  font-size: 21px;
+  letter-spacing: -0.03em;
+  font-weight: 720;
+  margin-top: 18px;
+  line-height: 1.2;
+}
+.demoQty {
+  margin: 18px 0 10px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.demoQty span {
+  margin-right: auto;
+}
+.demoQty button {
+  padding: 8px;
+  border-radius: 50%;
+  border: 1px solid #dce0e1;
+}
+.demoQty button:disabled {
+  opacity: 0.4;
+}
+.demoQty b {
+  min-width: 20px;
+  text-align: center;
+}
+.demoBox table {
+  width: 100%;
+  text-align: right;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.demoBox :is(td, th) {
+  padding: 8px 0;
+  border-bottom: 1px solid #edf0f1;
+}
+.demoBox :is(td, th):first-child {
+  text-align: left;
+}
+.demoBox th {
+  font-size: 12px;
+  color: #646972;
+}
+.demoBox td:last-child {
+  font-weight: 700;
+}
+.demoBox p {
+  padding: 12px;
+  background: #fff6d9;
+  margin: 14px 0;
+  font-size: 14px;
+  border-radius: 12px;
+}
+.demoEnd {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.demoEnd small {
+  margin: 0;
+  font-size: 12px;
+}
+@media (max-width: 860px) {
+  .compareDemo {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .compareIntro p:not(.kicker) {
+    max-width: none;
+  }
+}
+@media (max-width: 500px) {
+  .compareDemo {
+    padding: 22px 13px;
+  }
+  .compareIntro {
+    padding: 0 8px;
+  }
+  .demoBox {
+    padding: 14px;
+  }
+  .demoTabs {
+    gap: 4px;
+  }
+  .demoTabs button {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+  .demoBox table {
+    font-size: 13px;
+  }
+}

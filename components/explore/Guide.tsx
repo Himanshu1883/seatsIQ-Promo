@@ -1,5 +1,7 @@
+"use client";
+import { useCurrency } from "@/components/layout/Currency";
 import Link from "next/link";
-import { teams, formatDate, formatMoney } from "@/content/catalog";
+import { teams, formatDate } from "@/content/catalog";
 import { type Show, key, venueKey } from "@/content/discovery";
 
 export function Guide({
@@ -13,13 +15,14 @@ export function Guide({
   kind: string;
   slug: string;
 }) {
+  const { format, convert, code } = useCurrency();
   const first = rows[0],
     last = rows.at(-1);
   const places = new Set(rows.map((e) => e.venue)),
     cities = new Set(rows.map((e) => e.city));
   const prices = rows
-    .filter((e) => e.price && e.currency === first?.currency)
-    .map((e) => e.price!);
+    .filter((e) => e.price)
+    .map((e) => convert(e.price!, e.currency));
   const football = first?.home && first.away;
   const team = teams.find((t) => t.slug === slug);
   const epl = slug === "premier-league";
@@ -91,13 +94,12 @@ export function Guide({
             {prices.length > 0 && (
               <div>
                 <small>
-                  {first.sample ? "Sample prices" : "Starting prices"} ·{" "}
-                  {first.currency}
+                  {first.sample ? "Sample prices" : "Starting prices"} · {code}
                 </small>
                 <b>
-                  {formatMoney(Math.min(...prices), first.currency)}
+                  {format(Math.min(...prices))}
                   {Math.max(...prices) > Math.min(...prices)
-                    ? " – " + formatMoney(Math.max(...prices), first.currency)
+                    ? " – " + format(Math.max(...prices))
                     : ""}
                 </b>
               </div>

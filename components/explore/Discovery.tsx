@@ -1,3 +1,4 @@
+import { CompareExample } from "./CompareExample";
 import { matchesSearch } from "@/content/search";
 import { Finder } from "./Finder";
 import { HomeHero } from "./HomeHero";
@@ -151,7 +152,7 @@ export async function Discovery({
   };
   const paths: Record<string, string> = {
     explore: "All events",
-    search: "Search",
+
     recent: "Recently viewed",
     help: "Help centre",
     trending: "Trending events",
@@ -189,15 +190,14 @@ export async function Discovery({
       case "category":
         return category(e) === slug;
       case "explore":
-        return !slug || e.competition === slug;
+        return slug ? e.competition === slug : matchesSearch(e, query, filter);
       case "city":
         return key(e.city) === slug;
       case "venue":
         return venueKey(e.venue, e.city) === slug;
       case "match":
         return e.home + "-vs-" + e.away === slug;
-      case "search":
-        return matchesSearch(e, query, filter);
+
       default:
         return true;
     }
@@ -290,7 +290,7 @@ export async function Discovery({
                     : ""}
                 </h1>
               </div>
-              {kind === "search" && (
+              {kind === "explore" && !slug && (
                 <Finder
                   key={query + "-" + filter}
                   shows={shows}
@@ -355,6 +355,13 @@ export async function Discovery({
               <Tiles title="Popular venues" items={grounds} url="/venues" />
               <Tiles title="Browse by category" items={categories} />
 
+              <CompareExample
+                events={["football", "concerts", "motorsport"].flatMap((type) =>
+                  shows
+                    .filter((e) => category(e) === type && e.price)
+                    .slice(0, 1),
+                )}
+              />
               <Help />
               <Why />
               <Planning />
@@ -432,7 +439,7 @@ export async function Discovery({
             <Recent full shows={shows} />
           ) : (
             <>
-              {kind === "search" && query && !filter && (
+              {kind === "explore" && !slug && query && !filter && (
                 <Tiles
                   title="Matching destinations"
                   items={[
@@ -502,7 +509,7 @@ export async function Discovery({
                 key={path + query + filter}
                 shows={rows}
                 title={
-                  kind === "search" && query
+                  kind === "explore" && !slug && query
                     ? "Events matching “" + query + "”"
                     : team
                       ? "Fixtures"

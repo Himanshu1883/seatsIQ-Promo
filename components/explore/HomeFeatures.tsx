@@ -32,12 +32,12 @@ export function Why() {
         <p className="kicker">Ticket comparison</p>
         <h2>Why SeatsIQ?</h2>
         <p className="whyIntro">
-          Compare ticket prices in one place. See how the total changes when you
-          switch dates, move closer to the action or bring another friend. Try
-          it with sample prices before you plan your budget.
+          Start with a team, artist or city. Compare dates, venues and seating
+          options in one search, then return to the events you liked without
+          starting over.
         </p>
-        <Link href="/explore" className="gold">
-          Compare tickets <ArrowRight size={16} />
+        <Link href="#compare-tickets" className="gold">
+          Try a comparison <ArrowRight size={16} />
         </Link>
       </div>
       <div className="reasons">
@@ -49,8 +49,8 @@ export function Why() {
           },
           {
             icon: SlidersHorizontal,
-            title: "Compare the cost for your group",
-            text: "See the price per person alongside the total for your group, from a pair of seats to a party of six.",
+            title: "Choose your view",
+            text: "Compare a spot behind the goal with a sideline seat, or weigh a front section against the upper level at a concert.",
           },
           {
             icon: History,

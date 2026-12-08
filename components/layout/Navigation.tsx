@@ -1,14 +1,8 @@
 "use client";
+import { CurrencyPicker } from "./Currency";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  ArrowUpRight,
-  ChevronDown,
-  ChevronRight,
-  Menu,
-  Search,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { links } from "@/content/landing";
 import type { MenuData } from "./Header";
@@ -44,6 +38,7 @@ export function Navigation({ menus }: { menus: MenuData[] }) {
         y < 80 ||
         mobile ||
         active !== -1 ||
+        bar.querySelector(".currencyList") ||
         (bar.contains(document.activeElement) &&
           document.activeElement?.matches(":focus-visible"))
       ) {
@@ -157,7 +152,12 @@ export function Navigation({ menus }: { menus: MenuData[] }) {
                 className="navEntry"
                 key={m.label}
                 onPointerEnter={(e) => {
-                  if (e.pointerType === "mouse" && !mobile) show(i);
+                  if (
+                    e.pointerType === "mouse" &&
+                    !mobile &&
+                    !header.current?.querySelector(".currencyList")
+                  )
+                    show(i);
                 }}
               >
                 <button
@@ -292,14 +292,7 @@ export function Navigation({ menus }: { menus: MenuData[] }) {
             );
           })}
         </nav>
-        <Link
-          className="ml-auto"
-          href="/search"
-          aria-label="Search events"
-          onClick={close}
-        >
-          <Search size={21} />
-        </Link>
+        <CurrencyPicker onOpen={close} />
         <a className="gold" href={links.login}>
           Sign in
         </a>

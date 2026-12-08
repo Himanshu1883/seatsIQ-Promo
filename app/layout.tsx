@@ -1,3 +1,7 @@
+import { CurrencyProvider } from "@/components/layout/Currency";
+import PageScroll from "@/components/layout/PageScroll";
+import { Suspense } from "react";
+import "./comparison.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
@@ -47,7 +51,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-GB" className={mona.variable}>
-      <body id="top">{children}</body>
+      <body id="top">
+        <Suspense fallback={null}>
+          <PageScroll />
+        </Suspense>
+        <CurrencyProvider>{children}</CurrencyProvider>
+      </body>
     </html>
   );
 }

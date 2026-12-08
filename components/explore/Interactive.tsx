@@ -1,10 +1,12 @@
 "use client";
+import { useCurrency } from "@/components/layout/Currency";
+
 import { MatchBadges } from "./MatchBadges";
 import { photo } from "@/content/photo";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Check } from "lucide-react";
 import Link from "next/link";
-import { formatDate, formatMoney } from "@/content/catalog";
+import { formatDate } from "@/content/catalog";
 import { areas, multipliers } from "@/content/profiles";
 import { type Show } from "@/content/discovery";
 export function Rail({
@@ -66,6 +68,7 @@ export function Rail({
   );
 }
 export function Card({ e }: { e: Show }) {
+  const { formatMoney } = useCurrency();
   return (
     <Link prefetch={false} className="poster" href={"/event/" + e.slug}>
       <img decoding="async" src={photo(e.image)} alt="" />
@@ -147,6 +150,7 @@ export function Recent({
 }
 export { Listing } from "./Schedule";
 export function Compare({ show }: { show: Show }) {
+  const { formatMoney } = useCurrency();
   const [qty, Q] = useState(2),
     [section, S] = useState(""),
     [chosen, P] = useState("");
@@ -199,7 +203,7 @@ export function Compare({ show }: { show: Show }) {
               {x.name}
               <small>{formatMoney(unit, show.currency)} each</small>
             </span>
-            <b>{formatMoney(unit * qty, show.currency)} total</b>
+            <b>{formatMoney(unit, show.currency, qty)} total</b>
             {chosen === x.name ? <Check /> : <ChevronRight />}
           </button>
         );

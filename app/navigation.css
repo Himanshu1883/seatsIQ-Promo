@@ -461,3 +461,112 @@
     margin: 4px 0 0;
   }
 }
+.currencyPicker {
+  margin-left: auto;
+  position: relative;
+  flex-shrink: 0;
+}
+.currencyTrigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 22px;
+  border: 1px solid #ffffff52;
+  background: #0c1d2730;
+}
+.currencyTrigger:hover,
+.currencyTrigger[aria-expanded="true"] {
+  background: #ffffff29;
+}
+.currencyList {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  width: 246px;
+  max-height: calc(100dvh - 88px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 18px;
+  background: white;
+  color: #10191e;
+  padding: 10px;
+  box-shadow: 0 15px 45px #04182335;
+  border: 1px solid #e5e6e8;
+  animation: openNav 0.15s ease-out;
+}
+.currencyList strong,
+.currencyList small {
+  display: block;
+  padding: 8px 10px;
+}
+.currencyList small {
+  font-size: 12px;
+  margin: 6px 0 0;
+  border-top: 1px solid #eee;
+}
+.currencyList button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  gap: 10px;
+  padding: 11px 10px;
+  border-radius: 10px;
+}
+.currencyList button:hover {
+  background: #f3f5f6;
+}
+.currencyList button[aria-pressed="true"] {
+  background: #fff2c6;
+}
+.currencyList b {
+  width: 36px;
+  text-align: left;
+}
+.currencyList svg {
+  margin-left: auto;
+}
+@media (max-width: 760px) {
+  .currencyList {
+    position: fixed;
+    top: 66px;
+    right: 5%;
+  }
+  .mast > .wrap {
+    gap: 10px;
+  }
+  .currencyTrigger {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+}
+@media (max-width: 380px) {
+  .mast > .wrap {
+    gap: 7px;
+  }
+  .mast img {
+    width: 95px;
+  }
+  .mast .gold {
+    padding: 8px 10px;
+  }
+  .currencyTrigger {
+    padding: 6px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .fixture:has(.matchBadges) .price b {
+    font-size: 12px;
+  }
+  .fixture .price {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .fixture:has(.matchBadges) .action {
+    padding: 9px 8px;
+  }
+}

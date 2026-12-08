@@ -48,10 +48,11 @@ const groups = [
   ],
   [
     "SeatsIQ",
+    ["Compare prices", "/#compare-tickets"],
     ["Why SeatsIQ?", "/#why-seatsiq"],
     ["Plan your visit", "/#plan-your-visit"],
     ["Recently viewed", "/recent"],
-    ["Search", "/search"],
+
     ["Help & FAQs", "/help"],
   ],
 ] as const;
@@ -69,7 +70,7 @@ export function Footer() {
             />
           </Link>
           <p>Find a date, compare seats and plan your next live event.</p>
-          <Link href="/search">
+          <Link href="/explore">
             Search events <ArrowUpRight size={17} />
           </Link>
         </div>
