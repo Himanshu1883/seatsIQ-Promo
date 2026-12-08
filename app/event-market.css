@@ -1,0 +1,384 @@
+.banner.eventBanner {
+  padding: 84px 0 22px;
+  border-radius: 0 0 26px 26px;
+}
+.eventBanner nav {
+  margin-bottom: 8px;
+}
+.eventBanner h1 {
+  font-size: clamp(26px, 3vw, 40px);
+  margin: 6px 0 10px;
+}
+.marketView {
+  color: #102636;
+  font-size: 14px;
+  --line: #dfe6ea;
+}
+.marketBar,
+.marketBar button,
+.offerTop,
+.planTools,
+.zoneKey,
+.zoneKey button,
+.eventLinks,
+.winner,
+.offerSide summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.marketBar,
+.eventLinks,
+.zoneKey {
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.marketBar button,
+.offerFilter select,
+.planTools button,
+.offerTop button {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  font-size: 13px;
+  padding: 0 14px;
+  height: 38px;
+  font-weight: 600;
+}
+.offerFilter {
+  position: relative;
+  display: inline-flex;
+}
+.offerFilter select {
+  appearance: none;
+  padding-right: 32px;
+}
+.offerFilter svg {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.marketBar button[aria-pressed="true"],
+.marketBar button:hover,
+.offerFilter select:hover,
+.planTools button:hover,
+.zoneKey button[aria-pressed="true"] {
+  background: #112b39;
+  color: white;
+}
+.marketView button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.marketGrid,
+.eventSkeleton section > div {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.offerSide,
+.venueSide {
+  min-width: 0;
+}
+.offerSide {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+}
+.offerTop {
+  padding: 14px 18px;
+  flex-wrap: wrap;
+}
+.offerTop .offerFilter {
+  margin-left: auto;
+}
+.offerTop select {
+  border: 0;
+  height: 30px;
+  padding-left: 0;
+}
+.offerTop button {
+  background: #fff1bd;
+  height: 28px;
+  border: 0;
+}
+.winner,
+.offerSide summary {
+  width: 100%;
+  padding: 16px 18px;
+  text-align: left;
+  font-weight: 680;
+  line-height: 1.35;
+}
+.winner {
+  background: #fff3cd;
+  border-block: 1px solid #f2e2ac;
+  color: #372909;
+}
+.offerSide b {
+  margin-left: auto;
+  text-align: right;
+  font-size: 18px;
+  white-space: nowrap;
+}
+.offerSide small,
+.planHint,
+.planInner > small {
+  display: block;
+  font-weight: 450;
+  font-size: 12px;
+  color: #506475;
+  margin-top: 4px;
+}
+.offerScroll {
+  overflow: auto;
+  flex: 1 1 0;
+  height: 0;
+  scrollbar-width: thin;
+}
+.offerSide details {
+  border-bottom: 1px solid var(--line);
+}
+.offerSide summary {
+  list-style: none;
+  gap: 12px;
+}
+.offerSide summary::-webkit-details-marker {
+  display: none;
+}
+.offerSide summary i {
+  font-size: 13px;
+  font-weight: 750;
+  font-style: normal;
+  padding: 9px;
+  border-radius: 10px;
+}
+.offerSide summary svg {
+  flex: none;
+}
+.offerSide details[open] summary svg {
+  transform: rotate(180deg);
+}
+.offerSide details[open],
+.offerSide .linked,
+.offerSide summary:hover {
+  background: #eef5f7;
+}
+.offerExtra,
+.noOffers {
+  padding: 0 18px 16px;
+  line-height: 1.7;
+  font-size: 13px;
+}
+.offerExtra button,
+.noOffers button {
+  display: block;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-top: 6px;
+}
+.noOffers {
+  padding: 32px;
+}
+.venueSide {
+  background: linear-gradient(140deg, #f6f9fa, #edf3f6);
+  padding: 18px 22px;
+}
+.planTools strong {
+  margin-right: auto;
+  font-size: 17px;
+}
+.planTools button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+.planTools svg {
+  width: 17px;
+}
+.venueDrawing {
+  display: block;
+  width: 100%;
+  max-height: clamp(310px, 46vh, 480px);
+  user-select: none;
+  overflow: hidden;
+}
+.venueDrawing text {
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+.venueDrawing g[role="button"] {
+  cursor: pointer;
+}
+.venueDrawing g[aria-disabled="true"] {
+  cursor: default;
+}
+.venueDrawing polygon {
+  transition:
+    fill 0.16s,
+    stroke 0.14s;
+}
+.venueDrawing g:focus-visible polygon {
+  stroke: #102636;
+  stroke-width: 4;
+}
+.planInner > small {
+  text-align: center;
+}
+.plan dialog {
+  margin: auto;
+  width: min(1000px, 96vw);
+  max-height: 95dvh;
+  background: #f6f9fa;
+  color: #102636;
+  border-radius: 20px;
+  padding: 20px;
+}
+.plan dialog::backdrop {
+  background: #081d2ec4;
+}
+.plan dialog svg.venueDrawing {
+  max-height: 70dvh;
+}
+.zoneKey {
+  justify-content: center;
+  margin-bottom: 0;
+  gap: 5px;
+}
+.zoneKey button {
+  font-size: 12px;
+  font-weight: 550;
+  padding: 6px 9px;
+  gap: 6px;
+  border-radius: 16px;
+}
+.zoneKey button:hover {
+  box-shadow: 0 0 0 1px #92aaba;
+}
+.zoneKey i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+.eventLinks {
+  gap: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.eventLinks .gold {
+  margin-left: auto;
+}
+.eventSkeleton > div {
+  background: #102636;
+  height: 205px;
+}
+.eventSkeleton i {
+  display: block;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #edf2f5 30%, #fafcfd 45%, #edf2f5 60%);
+  background-size: 300% 100%;
+  animation: marketLoad 1.6s linear infinite;
+}
+.eventSkeleton section > i {
+  margin: 24px 0;
+  height: 48px;
+}
+.eventSkeleton aside i {
+  margin: 0 12px 12px 0;
+  height: 78px;
+}
+@keyframes marketLoad {
+  to {
+    background-position: -150% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eventSkeleton i {
+    animation: none;
+  }
+}
+@media (max-width: 940px) {
+  .marketGrid,
+  .eventSkeleton section > div {
+    grid-template-columns: 100%;
+  }
+  .venueSide,
+  .eventSkeleton section > div > i {
+    grid-row: 1;
+  }
+  .eventSkeleton section > div > i {
+    height: 330px;
+    margin-bottom: 12px;
+  }
+  .offerScroll {
+    height: auto;
+    flex: auto;
+    max-height: 65dvh;
+  }
+  .offerSide {
+    border: 0;
+  }
+  .venueSide {
+    padding: 14px;
+  }
+  .marketBar {
+    gap: 6px;
+  }
+  .marketBar button,
+  .offerFilter select {
+    font-size: 12px;
+    padding-left: 10px;
+    height: 34px;
+  }
+}
+@media (max-width: 560px) {
+  .eventBanner nav {
+    display: none;
+  }
+  .planTools {
+    gap: 5px;
+  }
+  .planTools strong {
+    font-size: 15px;
+  }
+  .offerTop,
+  .winner,
+  .offerSide summary {
+    padding: 12px;
+    gap: 7px;
+    font-size: 13px;
+  }
+  .offerTop button {
+    padding: 0 7px;
+    font-size: 11px;
+  }
+  .offerSide b {
+    font-size: 16px;
+  }
+  .zoneKey {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 6px;
+  }
+  .zoneKey button {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .plan dialog {
+    padding: 12px;
+  }
+  .eventLinks {
+    gap: 10px;
+    font-size: 12px;
+  }
+}

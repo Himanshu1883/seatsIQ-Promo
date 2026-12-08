@@ -1,4 +1,4 @@
-import { CompareExample, MarketComparison } from "./CompareExample";
+import { CompareExample } from "./CompareExample";
 import { matchesSearch } from "@/content/search";
 import { Finder } from "./Finder";
 import { HomeHero } from "./HomeHero";
@@ -12,7 +12,7 @@ import { notFound } from "next/navigation";
 import { MapPin, CalendarDays } from "lucide-react";
 import { Header } from "../layout/Header";
 import { Footer } from "../layout/Footer";
-import { SeatMap } from "../mocks/SeatMap";
+import { EventMarket } from "./EventMarket";
 import { Card, Listing, Rail, Recent, Remember } from "./Interactive";
 import {
   directory,
@@ -242,7 +242,7 @@ export async function Discovery({
           <HomeHero shows={shows} />
         ) : (
           <section
-            className="banner"
+            className={kind === "event" ? "banner eventBanner" : "banner"}
             style={{
               backgroundImage:
                 "linear-gradient(90deg,#091317f7,#091317b8 55%,#09131744),url(" +
@@ -369,45 +369,26 @@ export async function Discovery({
           ) : kind === "event" && event ? (
             <>
               <Remember slug={event.slug} />
-              <section className="comparison">
-                <div>
-                  <div className="map">
-                    {event.home && event.away ? (
-                      <>
-                        <SeatMap animated={false} />
-                        <small>Illustrative seating plan</small>
-                      </>
-                    ) : (
-                      <img src={photo(event.image)} alt="" />
-                    )}
-                  </div>
-                  <div className="controls">
-                    {[event.home, event.away]
-                      .map((s) => teams.find((t) => t.slug === s))
-                      .filter(Boolean)
-                      .map((t) => (
-                        <Link key={t!.slug} href={"/team/" + t!.slug}>
-                          {t!.name} →
-                        </Link>
-                      ))}
-                  </div>
-                </div>
-                <div>
-                  <div className="demoBox eventMarkets">
-                    <h2>Compare marketplace prices</h2>
-                    <MarketComparison key={event.slug} event={event} />
-                  </div>
-                  <Link
-                    className="gold mt-5"
-                    href={
-                      (event.artist ? "/artist/" : "/explore/") +
-                      event.competition
-                    }
-                  >
-                    See all dates →
-                  </Link>
-                </div>
-              </section>
+              <EventMarket key={event.slug} event={event} />
+              <div className="eventLinks">
+                {[event.home, event.away]
+                  .map((s) => teams.find((t) => t.slug === s))
+                  .filter(Boolean)
+                  .map((t) => (
+                    <Link key={t!.slug} href={"/team/" + t!.slug}>
+                      {t!.name} →
+                    </Link>
+                  ))}
+                <Link
+                  className="gold"
+                  href={
+                    (event.artist ? "/artist/" : "/explore/") +
+                    event.competition
+                  }
+                >
+                  See all dates →
+                </Link>
+              </div>
               <Guide
                 title={event.title}
                 rows={[event]}

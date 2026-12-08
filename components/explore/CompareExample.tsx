@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Minus, Plus } from "lucide-react";
 import { formatDate } from "@/content/catalog";
-import { areas, multipliers } from "@/content/profiles";
+import { areas } from "@/content/profiles";
+import { blocksFor } from "@/content/blocks";
 import type { Show } from "@/content/discovery";
 
 export function CompareExample({ events }: { events: Show[] }) {
@@ -19,8 +20,8 @@ export function CompareExample({ events }: { events: Show[] }) {
         <p className="kicker">How SeatsIQ works</p>
         <h2>Same block. Lowest price first.</h2>
         <p>
-          Marketplaces list the same section at different prices. Pick a
-          section and ticket count to see who’s cheapest.
+          Marketplaces list the same section at different prices. Pick a section
+          and ticket count to see who’s cheapest.
         </p>
         <Link href="/explore">
           Browse all events <ArrowRight size={14} />
@@ -51,7 +52,7 @@ export function CompareExample({ events }: { events: Show[] }) {
         </div>
         <MarketComparison key={event.slug} event={event} />
         <div className="demoEnd">
-          <small>Illustrative marketplaces</small>
+          <small>Sample listings · Prices before fees</small>
           <Link href={"/event/" + event.slug}>
             View event <ArrowRight size={13} />
           </Link>
@@ -66,17 +67,12 @@ export function MarketComparison({ event }: { event: Show }) {
   const [qty, setQty] = useState(2);
   const [block, choose] = useState(0);
   const sections = areas(event.competition, event.artist);
-  const base = Math.round((event.price ?? 0) * multipliers[block]);
-  const offset =
-    ([...event.slug].reduce((sum, c) => sum + c.charCodeAt(0), 0) + block) % 4;
-  const offers = ["A", "B", "C", "D"]
-    .map((id, i) => {
-      const factor = [1, 1.14, 1.06, 1.21][(i + offset) % 4];
-      return {
-        name: "Marketplace " + id,
-        unit: convert(Math.round(base * factor), event.currency),
-      };
-    })
+  const offers = blocksFor(event)
+    .find((b) => b.area === block)!
+    .offers.map((o) => ({
+      name: o.name,
+      unit: convert(o.price, event.currency),
+    }))
     .sort((a, b) => a.unit - b.unit);
   const [best, next] = offers;
 
@@ -86,6 +82,7 @@ export function MarketComparison({ event }: { event: Show }) {
         <label className="marketBlock">
           <span>Section</span>
           <select
+            aria-label="Seating section"
             value={block}
             onChange={(e) => choose(Number(e.target.value))}
           >
@@ -141,9 +138,6 @@ export function MarketComparison({ event }: { event: Show }) {
           ))}
         </tbody>
       </table>
-      <small className="fineprint">
-        Sample prices before fees. Rows may vary within the section.
-      </small>
     </>
   );
 }

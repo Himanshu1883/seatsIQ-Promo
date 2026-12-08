@@ -13,6 +13,7 @@ import "./tickets.css";
 import "./navigation.css";
 import "./matchups.css";
 import "./hero.css";
+import "./event-market.css";
 
 const mona = localFont({
   src: "./mona.woff2",
