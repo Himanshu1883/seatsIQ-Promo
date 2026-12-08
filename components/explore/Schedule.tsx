@@ -426,7 +426,7 @@ export function Listing({
                 </div>
               )}
               <span className="action">
-                {e.price ? "Compare seats" : "View event"}
+                {e.price ? "Compare prices" : "View event"}
                 <ChevronRight />
               </span>
             </Link>

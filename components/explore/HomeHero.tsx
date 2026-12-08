@@ -40,8 +40,8 @@ export function HomeHero({ shows }: { shows: Show[] }) {
           <em>One search away.</em>
         </h1>
         <p>
-          Find sports and concert tickets by date, venue or artist. Compare
-          sample prices for your group.
+          Compare prices across marketplaces for the same event and seating
+          block. See the lowest offer first.
         </p>
         <Finder compact shows={shows} />
         <div className="popularLinks">

@@ -9,34 +9,24 @@ import { areas, multipliers } from "@/content/profiles";
 import type { Show } from "@/content/discovery";
 
 export function CompareExample({ events }: { events: Show[] }) {
-  const { convert, format: money } = useCurrency();
-  const [qty, setQty] = useState(2);
   const [index, setIndex] = useState(0);
   const event = events[index] ?? events[0];
   if (!event) return null;
 
-  const prices = multipliers.map((f) =>
-    convert(Math.round(event.price! * f), event.currency),
-  );
-  const sections = areas(event.competition, event.artist);
   return (
-    <section className="blockspace compareDemo" id="compare-tickets">
+    <section className="compareDemo" id="compare-tickets">
       <div className="compareIntro">
         <p className="kicker">How SeatsIQ works</p>
-        <h2>What will the whole group pay?</h2>
+        <h2>Same block. Lowest price first.</h2>
         <p>
-          A seat closer to the action might look like a small upgrade. Multiply
-          the difference by four tickets and it can change your plans. SeatsIQ
-          shows each section’s price per person alongside the group total.
-        </p>
-        <p>
-          Try a match, a concert or a race. Change the ticket count to see how
-          much each option would cost before fees.
+          Marketplaces list the same section at different prices. Pick a
+          section and ticket count to see who’s cheapest.
         </p>
         <Link href="/explore">
-          Browse all events <ArrowRight size={17} />
+          Browse all events <ArrowRight size={14} />
         </Link>
       </div>
+
       <div className="demoBox">
         <div className="demoTabs" role="group" aria-label="Sample event">
           {events.map((e, i) => (
@@ -53,18 +43,66 @@ export function CompareExample({ events }: { events: Show[] }) {
             </button>
           ))}
         </div>
-        <h3>{event.title}</h3>
-        <small>
-          {formatDate(event.date)} · {event.venue}
-        </small>
+        <div className="demoHead">
+          <h3>{event.title}</h3>
+          <small>
+            {formatDate(event.date)} · {event.venue}
+          </small>
+        </div>
+        <MarketComparison key={event.slug} event={event} />
+        <div className="demoEnd">
+          <small>Illustrative marketplaces</small>
+          <Link href={"/event/" + event.slug}>
+            View event <ArrowRight size={13} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function MarketComparison({ event }: { event: Show }) {
+  const { convert, format: money } = useCurrency();
+  const [qty, setQty] = useState(2);
+  const [block, choose] = useState(0);
+  const sections = areas(event.competition, event.artist);
+  const base = Math.round((event.price ?? 0) * multipliers[block]);
+  const offset =
+    ([...event.slug].reduce((sum, c) => sum + c.charCodeAt(0), 0) + block) % 4;
+  const offers = ["A", "B", "C", "D"]
+    .map((id, i) => {
+      const factor = [1, 1.14, 1.06, 1.21][(i + offset) % 4];
+      return {
+        name: "Marketplace " + id,
+        unit: convert(Math.round(base * factor), event.currency),
+      };
+    })
+    .sort((a, b) => a.unit - b.unit);
+  const [best, next] = offers;
+
+  return (
+    <>
+      <div className="compareControls">
+        <label className="marketBlock">
+          <span>Section</span>
+          <select
+            value={block}
+            onChange={(e) => choose(Number(e.target.value))}
+          >
+            {sections.map((name, i) => (
+              <option key={name} value={i}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
         <div className="demoQty">
-          <span>Tickets</span>
           <button
             aria-label="Remove a ticket"
             disabled={qty === 1}
             onClick={() => setQty(qty - 1)}
           >
-            <Minus size={15} />
+            <Minus size={13} />
           </button>
           <b>{qty}</b>
           <button
@@ -72,39 +110,40 @@ export function CompareExample({ events }: { events: Show[] }) {
             disabled={qty === 6}
             onClick={() => setQty(qty + 1)}
           >
-            <Plus size={15} />
+            <Plus size={13} />
           </button>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Section</th>
-              <th>Each</th>
-              <th>Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {sections.map((section, i) => (
-              <tr key={section}>
-                <td>{section}</td>
-                <td>{money(prices[i])}</td>
-                <td>{money(prices[i] * qty)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p aria-live="polite">
-          Moving from {sections[0]} to {sections[1]} adds{" "}
-          <b>{money((prices[1] - prices[0]) * qty)}</b> for {qty}{" "}
-          {qty === 1 ? "ticket" : "tickets"}.
-        </p>
-        <div className="demoEnd">
-          <small>Sample prices · Fees excluded</small>
-          <Link href={"/event/" + event.slug}>
-            View event <ArrowRight size={15} />
-          </Link>
-        </div>
       </div>
-    </section>
+
+      <p aria-live="polite" className="lowestSource">
+        <b>
+          {best.name} · {money(best.unit * qty)}
+        </b>{" "}
+        for {qty} {qty === 1 ? "ticket" : "tickets"}, saving{" "}
+        {money((next.unit - best.unit) * qty)} vs next.
+      </p>
+
+      <table aria-label={"Sample offers for " + sections[block]}>
+        <thead>
+          <tr>
+            <th>Marketplace</th>
+            <th>Each</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {offers.map((o) => (
+            <tr key={o.name}>
+              <td>{o.name}</td>
+              <td>{money(o.unit)}</td>
+              <td>{money(o.unit * qty)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <small className="fineprint">
+        Sample prices before fees. Rows may vary within the section.
+      </small>
+    </>
   );
 }

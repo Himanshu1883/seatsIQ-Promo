@@ -2,7 +2,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   CalendarDays,
-  History,
+  Trophy,
   SlidersHorizontal,
 } from "lucide-react";
 import { category, type Show } from "@/content/discovery";
@@ -32,9 +32,9 @@ export function Why() {
         <p className="kicker">Ticket comparison</p>
         <h2>Why SeatsIQ?</h2>
         <p className="whyIntro">
-          Start with a team, artist or city. Compare dates, venues and seating
-          options in one search, then return to the events you liked without
-          starting over.
+          A cheaper ticket in another stand doesn’t tell you much about the
+          seats you want. SeatsIQ lets you compare marketplace prices for the
+          same event and section.
         </p>
         <Link href="#compare-tickets" className="gold">
           Try a comparison <ArrowRight size={16} />
@@ -49,13 +49,13 @@ export function Why() {
           },
           {
             icon: SlidersHorizontal,
-            title: "Choose your view",
-            text: "Compare a spot behind the goal with a sideline seat, or weigh a front section against the upper level at a concert.",
+            title: "Compare the same section",
+            text: "Choose a block once and see what each marketplace lists for it, with prices per ticket and for your group.",
           },
           {
-            icon: History,
-            title: "Pick up where you left off",
-            text: "Revisit events you’ve opened on this device. You can clear your viewing history whenever you like.",
+            icon: Trophy,
+            title: "See the cheapest source first",
+            text: "The lowest offer appears at the top, along with the difference between it and the next best price.",
           },
         ].map(({ icon: Icon, title, text }) => (
           <div key={title}>

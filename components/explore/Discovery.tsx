@@ -1,4 +1,4 @@
-import { CompareExample } from "./CompareExample";
+import { CompareExample, MarketComparison } from "./CompareExample";
 import { matchesSearch } from "@/content/search";
 import { Finder } from "./Finder";
 import { HomeHero } from "./HomeHero";
@@ -13,7 +13,7 @@ import { MapPin, CalendarDays } from "lucide-react";
 import { Header } from "../layout/Header";
 import { Footer } from "../layout/Footer";
 import { SeatMap } from "../mocks/SeatMap";
-import { Card, Compare, Listing, Rail, Recent, Remember } from "./Interactive";
+import { Card, Listing, Rail, Recent, Remember } from "./Interactive";
 import {
   directory,
   category,
@@ -101,8 +101,8 @@ function Help() {
           "Search by team, artist, city or venue. Choose a date to open the event, then follow the venue link for more events at the same location.",
         ],
         [
-          "What does the starting price mean?",
-          "It’s the lowest per-ticket price in the selection shown. Prices marked as samples are illustrative. Check availability, fees and delivery before buying.",
+          "How does SeatsIQ compare marketplace prices?",
+          "Choose an event, a seating section and a ticket count. We rank sample marketplace offers for that selection by price, lowest first. The starting price is the lowest sample price per ticket across sections. Fees are excluded.",
         ],
         [
           "Can I book tickets here?",
@@ -393,7 +393,10 @@ export async function Discovery({
                   </div>
                 </div>
                 <div>
-                  <Compare show={event} />
+                  <div className="demoBox eventMarkets">
+                    <h2>Compare marketplace prices</h2>
+                    <MarketComparison key={event.slug} event={event} />
+                  </div>
                   <Link
                     className="gold mt-5"
                     href={

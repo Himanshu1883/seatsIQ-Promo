@@ -69,7 +69,9 @@ export function Footer() {
               alt="SeatsIQ home"
             />
           </Link>
-          <p>Find a date, compare seats and plan your next live event.</p>
+          <p>
+            Compare marketplace prices for the same event and seating section.
+          </p>
           <Link href="/explore">
             Search events <ArrowUpRight size={17} />
           </Link>
